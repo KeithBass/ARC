@@ -44,8 +44,8 @@ params = {
           'b_period':3.4,
           'b_K':0.1,
           'b_q':1,
-          'ld_1_Leonardo':'quad',
-          'ldc_1_Leonardo':[0.6,0.2],
+          'ld_1_roman_w146_01_cleaned':'quad',
+          'ldc_1_roman_w146_01_cleaned':[0.6,0.2],
          }
 a_1 = 0.019771142 * params['b_K'] * params['b_period']
 params['b_a'] = (1.+1./params['b_q'])*a_1
@@ -58,11 +58,11 @@ pprint(params)
 ###############################################################################
 planet = 'b'
 
-inst = 'Leonardo'
-time_Leonardo = np.arange(0,10,5./60./24.)[::3]
-time_Leonardo = time_Leonardo[ (time_Leonardo<2) | (time_Leonardo>4) ]
-flux_Leonardo = ellc.lc(
-                      t_obs =       time_Leonardo, 
+inst = 'roman_w146_01_cleaned'
+time_roman_w146_01_cleaned = np.arange(0,10,5./60./24.)[::3]
+time_roman_w146_01_cleaned = time_roman_w146_01_cleaned[ (time_roman_w146_01_cleaned<2) | (time_roman_w146_01_cleaned>4) ]
+flux_roman_w146_01_cleaned = ellc.lc(
+                      t_obs =       time_roman_w146_01_cleaned, 
                       radius_1 =    params[planet+'_radius_1'], 
                       radius_2 =    params[planet+'_radius_2'], 
                       sbratio =     params[planet+'_sbratio'],
@@ -72,12 +72,12 @@ flux_Leonardo = ellc.lc(
                       ld_1 =        params['ld_1_'+inst],
                       ldc_1 =       params['ldc_1_'+inst]
                       )
-flux_Leonardo += np.random.normal(0,2e-3,size=len(flux_Leonardo))
-flux_Leonardo += 3e-4*np.sin(time_Leonardo/2.7)
-flux_err_Leonardo = 2e-3*np.ones_like(flux_Leonardo)
+flux_roman_w146_01_cleaned += np.random.normal(0,2e-3,size=len(flux_roman_w146_01_cleaned))
+flux_roman_w146_01_cleaned += 3e-4*np.sin(time_roman_w146_01_cleaned/2.7)
+flux_err_roman_w146_01_cleaned = 2e-3*np.ones_like(flux_roman_w146_01_cleaned)
 header = 'time,flux,flux_err'
-X = np.column_stack(( time_Leonardo, flux_Leonardo, flux_err_Leonardo ))
-np.savetxt('allesfit/Leonardo.csv', X, delimiter=',', header=header)
+X = np.column_stack(( time_roman_w146_01_cleaned, flux_roman_w146_01_cleaned, flux_err_roman_w146_01_cleaned ))
+np.savetxt('allesfit/roman_w146_01_cleaned.csv', X, delimiter=',', header=header)
 
 
 
@@ -85,7 +85,7 @@ np.savetxt('allesfit/Leonardo.csv', X, delimiter=',', header=header)
 #::: plot
 ###############################################################################
 fig, ax = plt.subplots(1,1,figsize=(5,5))
-ax.plot(time_Leonardo, flux_Leonardo, 'b.', label='Leonardo')
+ax.plot(time_roman_w146_01_cleaned, flux_roman_w146_01_cleaned, 'b.', label='roman_w146_01_cleaned')
 ax.legend()
 ax.set(xlabel='BJD', ylabel='Flux')
 plt.tight_layout()
